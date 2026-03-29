@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Paneli - Quba FRITL</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="management-container">
+        <!-- Header -->
+        <div class="management-header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <div>
+                    <h1>Management Paneli - Quba FRITL</h1>
+                    <p>İdarəetmə və Monitorinq Sistemi</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="time-display">
+                    <i class="fas fa-clock"></i>
+                    <span id="currentTime">--:--:--</span>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Çıxış
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="management-stats">
+            <div class="stat-card">
+                <div class="stat-icon users">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Ümumi İstifadəçilər</h3>
+                    <p class="stat-number" id="totalUsersCount">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon teachers">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Aktiv Müəllimlər</h3>
+                    <p class="stat-number" id="activeTeachersCount">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon students">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Aktiv Şagirdlər</h3>
+                    <p class="stat-number" id="activeStudentsCount">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon classes">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Aktiv Siniflər</h3>
+                    <p class="stat-number" id="activeClassesCount">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3><i class="fas fa-bolt"></i> Sürətli Əməliyyatlar</h3>
+            <div class="actions-container">
+                <button class="quick-action-btn" data-action="add-student">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Şagird Əlavə Et</span>
+                </button>
+                <button class="quick-action-btn" data-action="add-teacher">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Müəllim Əlavə Et</span>
+                </button>
+                <button class="quick-action-btn" data-action="create-class">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Sinif Yarad</span>
+                </button>
+                <button class="quick-action-btn" data-action="generate-report">
+                    <i class="fas fa-file-export"></i>
+                    <span>Hesabat Al</span>
+                </button>
+                <button class="quick-action-btn" data-action="mark-attendance">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Davamiyyət Qeyd Et</span>
+                </button>
+                <button class="quick-action-btn" data-action="send-notification">
+                    <i class="fas fa-bell"></i>
+                    <span>Bildiriş Göndər</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Management Grid -->
+        <div class="management-grid">
+            <!-- Recent Activities -->
+            <div class="management-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> Son Fəaliyyətlər</h3>
+                </div>
+                <div class="card-body">
+                    <div class="action-list" id="activitiesList">
+                        <!-- JavaScript ilə doldurulacaq -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Tasks -->
+            <div class="management-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-tasks"></i> Gözləyən Tapşırıqlar</h3>
+                </div>
+                <div class="card-body">
+                    <div class="action-list" id="tasksList">
+                        <!-- JavaScript ilə doldurulacaq -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="management-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-server"></i> Sistem Statusu</h3>
+                </div>
+                <div class="card-body">
+                    <div class="status-list">
+                        <div class="status-item online">
+                            <i class="fas fa-circle"></i>
+                            <span>Verilənlər Bazası</span>
+                            <span class="status-text">Aktiv</span>
+                        </div>
+                        <div class="status-item online">
+                            <i class="fas fa-circle"></i>
+                            <span>API Server</span>
+                            <span class="status-text">Aktiv</span>
+                        </div>
+                        <div class="status-item warning">
+                            <i class="fas fa-circle"></i>
+                            <span>E-poçt Xidməti</span>
+                            <span class="status-text">Qismən Aktiv</span>
+                        </div>
+                        <div class="status-item online">
+                            <i class="fas fa-circle"></i>
+                            <span>Yaddaş</span>
+                            <span class="status-text">65% istifadə olunub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="management.js"></script>
+    <script>
+        // Çıxış funksiyası
+        function logout() {
+            if (confirm('Hesabdan çıxmaq istədiyinizə əminsiniz?')) {
+                localStorage.removeItem('managementToken');
+                window.location.href = '../login.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinif Rəhbəri Paneli - Quba FRITL</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="mentor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<body>
+    <div class="mentor-container">
+        <!-- Header -->
+        <div class="mentor-header">
+            <div class="logo">
+                <i class="fas fa-user-tie"></i>
+                <div>
+                    <h1>Quba FRITL - Sinif Rəhbəri Paneli</h1>
+                    <p>Sinif rəhbərliyi və tərbiyə işləri sistemi</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-details">
+                    <strong id="mentorName">Rəşad Məmmədov</strong>
+                    <p id="mentorClass">10A Sinif Rəhbəri</p>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Çıxış
+                </button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-target="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-target="my-class">
+                    <i class="fas fa-users"></i>
+                    <span>Mənim Sinifim</span>
+                </div>
+                <div class="menu-item" data-target="attendance">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Davamiyyət</span>
+                </div>
+                <div class="menu-item" data-target="discipline">
+                    <i class="fas fa-gavel"></i>
+                    <span>Nəzarət və Nizam</span>
+                </div>
+                <div class="menu-item" data-target="parent-meetings">
+                    <i class="fas fa-handshake"></i>
+                    <span>Valideyn Görüşləri</span>
+                </div>
+                <div class="menu-item" data-target="student-council">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Şagird Özüidarəsi</span>
+                </div>
+                <div class="menu-item" data-target="events">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>Tədbirlər</span>
+                </div>
+                <div class="menu-item" data-target="social-work">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Sosial İş</span>
+                </div>
+                <div class="menu-item" data-target="psychology">
+                    <i class="fas fa-brain"></i>
+                    <span>Psixoloji Dəstək</span>
+                </div>
+                <div class="menu-item" data-target="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Hesabatlar</span>
+                </div>
+                <div class="menu-item" data-target="messages">
+                    <i class="fas fa-comments"></i>
+                    <span>Mesajlar</span>
+                    <span class="badge" id="messageCount">5</span>
+                </div>
+                <div class="menu-item" data-target="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Tənzimləmələr</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="mentor-info">
+                    <div class="mentor-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <p id="sidebarMentorName">R. Məmmədov</p>
+                        <p class="class">10A Sinif Rəhbəri</p>
+                    </div>
+                </div>
+                <p>© 2025 Quba FRITL</p>
+                <p class="version">v2.0</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Sinif Rəhbəri Dashboard</h2>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Sinif Üzvləri</h3>
+                            <p class="stat-number" id="classMembers">26</p>
+                            <p class="stat-desc">14 qız, 12 oğlan</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Bugünkü Davamiyyət</h3>
+                            <p class="stat-number" id="todayAttendance">94%</p>
+                            <p class="stat-desc">1 qaib, 0 gecikmə</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Disciplina Göstəricisi</h3>
+                            <p class="stat-number" id="disciplineScore">8.7</p>
+                            <p class="stat-desc">10 ballıq sistem</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Yaxın Tədbir</h3>
+                            <p class="stat-number" id="nextEvent">2 gün</p>
+                            <p class="stat-desc">Sinif görüşü</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class Overview -->
+                <div class="class-overview">
+                    <div class="section-header">
+                        <h3><i class="fas fa-chart-pie"></i> Sinifin Ümumi Vəziyyəti</h3>
+                        <button class="btn-sm" onclick="openSection('reports')">
+                            <i class="fas fa-download"></i> Hesabat al
+                        </button>
+                    </div>
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <h4><i class="fas fa-graduation-cap"></i> Akademik Görüntü</h4>
+                            <div class="overview-content">
+                                <div class="overview-item">
+                                    <span>Orta Qiymət:</span>
+                                    <span class="value">4.2</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span>Ən Yaxşı Tələbə:</span>
+                                    <span class="value">Nərmin Əliyeva</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span>Ən Aktiv Fənn:</span>
+                                    <span class="value">Riyaziyyat</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <h4><i class="fas fa-heart"></i> Sosial Vəziyyət</h4>
+                            <div class="overview-content">
+                                <div class="overview-item">
+                                    <span>Klub Üzvləri:</span>
+                                    <span class="value">18 şagird</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span>Komanda Layihələri:</span>
+                                    <span class="value">3 aktiv</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span>Sosial Aktivlik:</span>
+                                    <span class="value">Yüksək</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Diqqət Tələb Edənlər</h4>
+                            <div class="overview-content">
+                                <div class="overview-item alert">
+                                    <span><i class="fas fa-user-clock"></i> Davamiyyət:</span>
+                                    <span class="value">2 şagird</span>
+                                </div>
+                                <div class="overview-item alert">
+                                    <span><i class="fas fa-chart-line-down"></i> Akademik:</span>
+                                    <span class="value">3 şagird</span>
+                                </div>
+                                <div class="overview-item alert">
+                                    <span><i class="fas fa-comment-medical"></i> Psixoloji:</span>
+                                    <span class="value">1 şagird</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="todays-tasks">
+                    <div class="section-header">
+                        <h3><i class="fas fa-tasks"></i> Bugünkü Tapşırıqlar</h3>
+                        <button class="btn-sm" onclick="showModal('addTaskModal')">
+                            <i class="fas fa-plus"></i> Yeni tapşırıq
+                        </button>
+                    </div>
+                    <div class="tasks-list" id="todaysTasks">
+                        <!-- Today's tasks will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="upcoming-events">
+                    <div class="section-header">
+                        <h3><i class="fas fa-calendar"></i> Yaxınlaşan Tədbirlər</h3>
+                        <button class="btn-sm" onclick="openSection('events')">
+                            <i class="fas fa-eye"></i> Hamısına bax
+                        </button>
+                    </div>
+                    <div class="events-list" id="upcomingEvents">
+                        <!-- Upcoming events will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Class Section -->
+            <div id="my-class" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Mənim Sinifim - 10A</h2>
+                    <button class="btn-primary" onclick="showModal('addStudentModal')">
+                        <i class="fas fa-user-plus"></i> Şagird əlavə et
+                    </button>
+                </div>
+
+                <div class="class-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Sinif Məlumatları</h3>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <span>Sinif Rəhbəri:</span>
+                                <span>Rəşad Məmmədov</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Otaq:</span>
+                                <span>302</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Sinif saatı:</span>
+                                <span>Cümə 14:00</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Təmayül:</span>
+                                <span>Fizika-Riyaziyyat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-chart-bar"></i> Statistikalar</h3>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <span>Orta qiymət:</span>
+                                <span class="stat-value">4.2</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Davamiyyət:</span>
+                                <span class="stat-value">94%</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Disciplina:</span>
+                                <span class="stat-value">8.7/10</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Aktivlik:</span>
+                                <span class="stat-value">Yüksək</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class Students Table -->
+                <div class="class-students">
+                    <div class="table-header">
+                        <h3><i class="fas fa-user-graduate"></i> Şagirdlər</h3>
+                        <div class="table-actions">
+                            <button class="btn-sm" onclick="exportStudentList()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn-sm" onclick="showModal('bulkActionModal')">
+                                <i class="fas fa-cogs"></i> Toplu əməliyyat
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Şagird</th>
+                                    <th>Orta Qiymət</th>
+                                    <th>Davamiyyət</th>
+                                    <th>Disciplina</th>
+                                    <th>Status</th>
+                                    <th>Əməliyyat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classStudentsTable">
+                                <!-- Class students will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Class Structure -->
+                <div class="class-structure">
+                    <h3><i class="fas fa-sitemap"></i> Sinif Quruluşu</h3>
+                    <div class="structure-grid">
+                        <div class="structure-card">
+                            <h4><i class="fas fa-crown"></i> Sinif Rəisi</h4>
+                            <div class="student-info" id="classPresident">
+                                <!-- Class president will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="structure-card">
+                            <h4><i class="fas fa-user-friends"></i> Komitələr</h4>
+                            <div class="committees" id="classCommittees">
+                                <!-- Committees will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="structure-card">
+                            <h4><i class="fas fa-tshirt"></i> Klublar</h4>
+                            <div class="clubs" id="classClubs">
+                                <!-- Clubs will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Section -->
+            <div id="attendance" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-check"></i> Davamiyyət İdarəetməsi</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('markAttendanceModal')">
+                            <i class="fas fa-check-circle"></i> Davamiyyət qeyd et
+                        </button>
+                        <button class="btn-secondary" onclick="exportAttendance()" style="margin-left: 10px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attendance Calendar -->
+                <div class="attendance-calendar-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Davamiyyət Təqvimi</h3>
+                    <div class="month-navigation">
+                        <button class="btn-sm" onclick="prevMonth()">
+                            <i class="fas fa-chevron-left"></i> Əvvəlki ay
+                        </button>
+                        <h4 id="currentMonth">Yanvar 2025</h4>
+                        <button class="btn-sm" onclick="nextMonth()">
+                            Növbəti ay <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="attendance-calendar" id="attendanceCalendar">
+                        <!-- Attendance calendar will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Attendance Statistics -->
+                <div class="attendance-stats">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4><i class="fas fa-chart-line"></i> Aylıq Davamiyyət</h4>
+                            <div class="chart-container">
+                                <canvas id="monthlyAttendanceChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fas fa-user-slash"></i> Qaib Analizi</h4>
+                            <div class="analysis-list" id="absenceAnalysis">
+                                <!-- Absence analysis will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fas fa-clock"></i> Gecikmə Statistikası</h4>
+                            <div class="late-stats" id="lateStats">
+                                <!-- Late statistics will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Attendance Table -->
+                <div class="detailed-attendance">
+                    <h3><i class="fas fa-table"></i> Detallı Davamiyyət Cədvəli</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Şagird</th>
+                                    <th>Ümumi</th>
+                                    <th>Qaib</th>
+                                    <th>Gecikmə</th>
+                                    <th>Üzrlü</th>
+                                    <th>Faiz</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailedAttendanceTable">
+                                <!-- Detailed attendance will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discipline Section -->
+            <div id="discipline" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-gavel"></i> Nəzarət və Nizam</h2>
+                    <button class="btn-primary" onclick="showModal('addDisciplineNoteModal')">
+                        <i class="fas fa-plus"></i> Qeyd əlavə et
+                    </button>
+                </div>
+
+                <!-- Discipline Overview -->
+                <div class="discipline-overview">
+                    <div class="overview-cards">
+                        <div class="overview-card">
+                            <div class="overview-icon positive">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="overview-content">
+                                <h4>Müsbət Qeydlər</h4>
+                                <p class="count" id="positiveNotes">24</p>
+                                <span>Bu ay</span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="overview-content">
+                                <h4>Xəbərdarlıqlar</h4>
+                                <p class="count" id="warnings">3</p>
+                                <span>Bu ay</span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon negative">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="overview-content">
+                                <h4>Nəzərdə Saxlanılanlar</h4>
+                                <p class="count" id="underObservation">2</p>
+                                <span>Aktiv hallar</span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon info">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="overview-content">
+                                <h4>Orta Disciplina Balı</h4>
+                                <p class="count" id="avgDisciplineScore">8.7</p>
+                                <span>10 ballıq sistem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discipline Records -->
+                <div class="discipline-records">
+                    <div class="section-header">
+                        <h3><i class="fas fa-clipboard-list"></i> Disciplina Qeydləri</h3>
+                        <div class="filter-controls">
+                            <select id="disciplineFilter" onchange="filterDisciplineRecords()">
+                                <option value="all">Hamısı</option>
+                                <option value="positive">Müsbət</option>
+                                <option value="warning">Xəbərdarlıq</option>
+                                <option value="negative">Mənfi</option>
+                            </select>
+                            <input type="date" id="disciplineDateFilter" onchange="filterDisciplineRecords()">
+                        </div>
+                    </div>
+                    <div class="records-list" id="disciplineRecords">
+                        <!-- Discipline records will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Behavior Analysis -->
+                <div class="behavior-analysis">
+                    <h3><i class="fas fa-chart-bar"></i> Davranış Analizi</h3>
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h4><i class="fas fa-chart-pie"></i> Qeyd Növləri</h4>
+                            <div class="chart-container">
+                                <canvas id="disciplineTypesChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="analysis-card">
+                            <h4><i class="fas fa-calendar"></i> Aylıq Trend</h4>
+                            <div class="chart-container">
+                                <canvas id="monthlyDisciplineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parent Meetings Section -->
+            <div id="parent-meetings" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-handshake"></i> Valideyn Görüşləri</h2>
+                    <button class="btn-primary" onclick="showModal('scheduleMeetingModal')">
+                        <i class="fas fa-plus"></i> Görüş təyin et
+                    </button>
+                </div>
+
+                <!-- Upcoming Meetings -->
+                <div class="upcoming-meetings">
+                    <h3><i class="fas fa-calendar-day"></i> Yaxınlaşan Görüşlər</h3>
+                    <div class="meetings-grid" id="upcomingMeetings">
+                        <!-- Upcoming meetings will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Meeting Statistics -->
+                <div class="meeting-stats">
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <h4><i class="fas fa-check-circle"></i> Keçirilən Görüşlər</h4>
+                            <p class="stat-number" id="completedMeetings">12</p>
+                            <p class="stat-desc">Bu ay</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fas fa-clock"></i> Gözləyən Görüşlər</h4>
+                            <p class="stat-number" id="pendingMeetings">5</p>
+                            <p class="stat-desc">Planlaşdırılıb</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fas fa-user-friends"></i> Aktiv Valideynlər</h4>
+                            <p class="stat-number" id="activeParents">18</p>
+                            <p class="stat-desc">Əlaqə saxlayan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meeting History -->
+                <div class="meeting-history">
+                    <h3><i class="fas fa-history"></i> Görüş Tarixçəsi</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarix</th>
+                                    <th>Valideyn</th>
+                                    <th>Şagird</th>
+                                    <th>Mövzu</th>
+                                    <th>Nəticə</th>
+                                    <th>Növbəti Addım</th>
+                                </tr>
+                            </thead>
+                            <tbody id="meetingHistoryTable">
+                                <!-- Meeting history will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Council Section -->
+            <div id="student-council" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-friends"></i> Şagird Özüidarəsi</h2>
+                    <button class="btn-primary" onclick="showModal('editCouncilModal')">
+                        <i class="fas fa-edit"></i> Strukturu yenilə
+                    </button>
+                </div>
+
+                <!-- Student Council Structure -->
+                <div class="council-structure">
+                    <h3><i class="fas fa-sitemap"></i> Özüidarə Quruluşu</h3>
+                    <div class="structure-diagram" id="councilDiagram">
+                        <!-- Council structure diagram will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Council Members -->
+                <div class="council-members">
+                    <h3><i class="fas fa-users"></i> Özüidarə Üzvləri</h3>
+                    <div class="members-grid" id="councilMembers">
+                        <!-- Council members will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Council Activities -->
+                <div class="council-activities">
+                    <h3><i class="fas fa-tasks"></i> Aktivliklər və Layihələr</h3>
+                    <div class="activities-list" id="councilActivities">
+                        <!-- Council activities will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div id="events" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-day"></i> Tədbirlər</h2>
+                    <button class="btn-primary" onclick="showModal('addEventModal')">
+                        <i class="fas fa-plus"></i> Yeni tədbir
+                    </button>
+                </div>
+
+                <!-- Events Calendar -->
+                <div class="events-calendar">
+                    <h3><i class="fas fa-calendar-alt"></i> Tədbir Təqvimi</h3>
+                    <div class="calendar-view" id="eventsCalendar">
+                        <!-- Events calendar will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Events List -->
+                <div class="events-list-section">
+                    <h3><i class="fas fa-list"></i> Tədbirlərin Siyahısı</h3>
+                    <div class="events-table">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tarix</th>
+                                        <th>Tədbir</th>
+                                        <th>Növ</th>
+                                        <th>Status</th>
+                                        <th>İştirak</th>
+                                        <th>Əməliyyat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="eventsTable">
+                                    <!-- Events table will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Work Section -->
+            <div id="social-work" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-hands-helping"></i> Sosial İş</h2>
+                    <button class="btn-primary" onclick="showModal('addSocialActivityModal')">
+                        <i class="fas fa-plus"></i> Aktivlik əlavə et
+                    </button>
+                </div>
+
+                <!-- Social Activities -->
+                <div class="social-activities">
+                    <h3><i class="fas fa-heart"></i> Sosial Aktivitələr</h3>
+                    <div class="activities-grid" id="socialActivities">
+                        <!-- Social activities will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Volunteer Work -->
+                <div class="volunteer-work">
+                    <h3><i class="fas fa-hands"></i> Könüllü İşlər</h3>
+                    <div class="volunteer-stats">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4><i class="fas fa-clock"></i> Ümumi Könüllü Saatları</h4>
+                                <p class="stat-number" id="totalVolunteerHours">156</p>
+                                <p class="stat-desc">Bu il</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4><i class="fas fa-users"></i> Aktiv Könüllülər</h4>
+                                <p class="stat-number" id="activeVolunteers">18</p>
+                                <p class="stat-desc">Şagird</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4><i class="fas fa-calendar"></i> Aktiv Layihələr</h4>
+                                <p class="stat-number" id="activeProjects">4</p>
+                                <p class="stat-desc">Davam edir</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Psychology Section -->
+            <div id="psychology" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-brain"></i> Psixoloji Dəstək</h2>
+                    <button class="btn-primary" onclick="showModal('addPsychologicalNoteModal')">
+                        <i class="fas fa-plus"></i> Qeyd əlavə et
+                    </button>
+                </div>
+
+                <!-- Psychological Monitoring -->
+                <div class="psychological-monitoring">
+                    <h3><i class="fas fa-chart-line"></i> Psixoloji Monitorinq</h3>
+                    <div class="monitoring-cards">
+                        <div class="monitoring-card">
+                            <h4><i class="fas fa-smile"></i> Ümumi Əhval-Ruhiyyə</h4>
+                            <div class="mood-chart" id="moodChart">
+                                <!-- Mood chart will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="monitoring-card">
+                            <h4><i class="fas fa-exclamation-circle"></i> Diqqət Tələb Edənlər</h4>
+                            <div class="attention-list" id="attentionList">
+                                <!-- Attention list will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Sessions -->
+                <div class="support-sessions">
+                    <h3><i class="fas fa-comments"></i> Dəstək Sessiyaları</h3>
+                    <div class="sessions-list" id="supportSessions">
+                        <!-- Support sessions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-alt"></i> Hesabatlar</h2>
+                    <div>
+                        <button class="btn-primary" onclick="generateMonthlyReport()">
+                            <i class="fas fa-file-export"></i> Aylıq hesabat
+                        </button>
+                        <button class="btn-secondary" onclick="showModal('customReportModal')" style="margin-left: 10px;">
+                            <i class="fas fa-cog"></i> Xüsusi hesabat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Report Templates -->
+                <div class="report-templates">
+                    <h3><i class="fas fa-file-contract"></i> Hazır Hesabat Şablonları</h3>
+                    <div class="templates-grid" id="reportTemplates">
+                        <!-- Report templates will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Generated Reports -->
+                <div class="generated-reports">
+                    <h3><i class="fas fa-history"></i> Hazırlanmış Hesabatlar</h3>
+                    <div class="reports-list" id="generatedReports">
+                        <!-- Generated reports will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div id="messages" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-comments"></i> Mesajlar</h2>
+                    <button class="btn-primary" onclick="showModal('sendMessageModal')">
+                        <i class="fas fa-paper-plane"></i> Yeni mesaj
+                    </button>
+                </div>
+
+                <div class="messages-container">
+                    <div class="contacts-sidebar">
+                        <div class="contacts-list" id="contactsList">
+                            <!-- Contacts list will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="chat-area">
+                        <div class="chat-header" id="chatHeader">
+                            <!-- Chat header will be loaded here -->
+                        </div>
+                        <div class="messages-list" id="messagesList">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                        <div class="message-input">
+                            <input type="text" id="messageInput" placeholder="Mesaj yazın...">
+                            <button class="btn-primary" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Tənzimləmələr</h2>
+                </div>
+
+                <div class="settings-tabs">
+                    <button class="tab-btn active" onclick="showSettingsTab('profileSettings')">Profil</button>
+                    <button class="tab-btn" onclick="showSettingsTab('classSettings')">Sinif Tənzimləmələri</button>
+                    <button class="tab-btn" onclick="showSettingsTab('notificationSettings')">Bildirişlər</button>
+                </div>
+
+                <div class="tab-content active" id="profileSettings">
+                    <div class="settings-form">
+                        <h3><i class="fas fa-user-tie"></i> Şəxsi Məlumatlar</h3>
+                        <div class="form-group">
+                            <label>Ad Soyad</label>
+                            <input type="text" id="mentorFullName" value="Rəşad Məmmədov">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="mentorEmail" value="reshad.m@qubafritl.edu.az">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="tel" id="mentorPhone" value="+994 50 123 45 68">
+                        </div>
+                        <div class="form-group">
+                            <label>Sinif</label>
+                            <input type="text" id="mentorClassInput" value="10A">
+                        </div>
+                        <button class="btn-primary" onclick="saveProfileSettings()">
+                            <i class="fas fa-save"></i> Saxla
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="classSettings">
+                    <div class="settings-form">
+                        <h3><i class="fas fa-users"></i> Sinif Tənzimləmələri</h3>
+                        <div class="form-group">
+                            <label>Sinif saatı</label>
+                            <input type="text" id="classHour" value="Cümə 14:00" placeholder="Həftənin günü və saatı">
+                        </div>
+                        <div class="form-group">
+                            <label>Otaq nömrəsi</label>
+                            <input type="text" id="classRoom" value="302">
+                        </div>
+                        <div class="form-group">
+                            <label>Valideyn görüşü günləri</label>
+                            <input type="text" id="meetingDays" value="Çərşənbə, Cümə">
+                        </div>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="autoAttendance" checked> Avtomatik davamiyyət xəbərdarlığı
+                            </label>
+                            <label>
+                                <input type="checkbox" id="behaviorAlerts" checked> Davranış xəbərdarlıqları
+                            </label>
+                            <label>
+                                <input type="checkbox" id="eventReminders" checked> Tədbir xatırlatmaları
+                            </label>
+                        </div>
+                        <button class="btn-primary" onclick="saveClassSettings()">
+                            <i class="fas fa-save"></i> Saxla
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Mark Attendance Modal -->
+    <div id="markAttendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-check"></i> Davamiyyət Qeydi</h3>
+                <span class="modal-close" onclick="closeModal('markAttendanceModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="markAttendanceForm">
+                    <div class="form-group">
+                        <label>Tarix</label>
+                        <input type="date" id="attendanceDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dərs</label>
+                        <select id="attendanceLesson" required>
+                            <option value="">Seçin</option>
+                            <option value="1">1-ci dərs</option>
+                            <option value="2">2-ci dərs</option>
+                            <option value="3">3-ci dərs</option>
+                            <option value="4">4-ci dərs</option>
+                            <option value="5">5-ci dərs</option>
+                            <option value="6">6-ci dərs</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Şagird</th>
+                                    <th>Status</th>
+                                    <th>Səbəb</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceMarkingTable">
+                                <!-- Attendance marking table will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('markAttendanceModal')">Ləğv et</button>
+                <button class="btn-primary" onclick="saveAttendance()">Yadda saxla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Discipline Note Modal -->
+    <div id="addDisciplineNoteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-gavel"></i> Disciplina Qeydi</h3>
+                <span class="modal-close" onclick="closeModal('addDisciplineNoteModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addDisciplineNoteForm">
+                    <div class="form-group">
+                        <label>Şagird</label>
+                        <select id="disciplineStudent" required>
+                            <option value="">Seçin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Qeyd növü</label>
+                        <select id="disciplineType" required>
+                            <option value="">Seçin</option>
+                            <option value="positive">Müsbət</option>
+                            <option value="warning">Xəbərdarlıq</option>
+                            <option value="negative">Mənfi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tarix</label>
+                        <input type="date" id="disciplineDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Başlıq</label>
+                        <input type="text" id="disciplineTitle" placeholder="Qeydin başlığı" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Təsvir</label>
+                        <textarea id="disciplineDescription" rows="4" placeholder="Qeydin təsviri..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Nəticə</label>
+                        <textarea id="disciplineResult" rows="3" placeholder="Nəticə və tədbirlər..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('addDisciplineNoteModal')">Ləğv et</button>
+                <button class="btn-primary" onclick="saveDisciplineNote()">Yadda saxla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Meeting Modal -->
+    <div id="scheduleMeetingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-handshake"></i> Valideyn Görüşü Təyin Et</h3>
+                <span class="modal-close" onclick="closeModal('scheduleMeetingModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="scheduleMeetingForm">
+                    <div class="form-group">
+                        <label>Valideyn</label>
+                        <select id="meetingParent" required>
+                            <option value="">Seçin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Şagird</label>
+                        <select id="meetingStudent" required>
+                            <option value="">Seçin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tarix</label>
+                        <input type="datetime-local" id="meetingDateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mövzu</label>
+                        <input type="text" id="meetingTopic" placeholder="Görüşün mövzusu" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Qeydlər</label>
+                        <textarea id="meetingNotes" rows="3" placeholder="Əlavə qeydlər..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Vacib</label>
+                        <label class="switch">
+                            <input type="checkbox" id="meetingImportant">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('scheduleMeetingModal')">Ləğv et</button>
+                <button class="btn-primary" onclick="saveMeeting()">Təyin et</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Yeni Tədbir</h3>
+                <span class="modal-close" onclick="closeModal('addEventModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addEventForm">
+                    <div class="form-group">
+                        <label>Tədbir adı</label>
+                        <input type="text" id="eventName" placeholder="Tədbirin adı" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tarix</label>
+                        <input type="datetime-local" id="eventDateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Yer</label>
+                        <input type="text" id="eventLocation" placeholder="Tədbirin yeri">
+                    </div>
+                    <div class="form-group">
+                        <label>Tədbir növü</label>
+                        <select id="eventType" required>
+                            <option value="">Seçin</option>
+                            <option value="academic">Akademik</option>
+                            <option value="cultural">Mədəni</option>
+                            <option value="sports">İdman</option>
+                            <option value="social">Sosial</option>
+                            <option value="other">Digər</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Təsvir</label>
+                        <textarea id="eventDescription" rows="4" placeholder="Tədbirin təsviri..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>İştirakçılar</label>
+                        <div class="checkbox-group" id="eventParticipants">
+                            <!-- Participants checkboxes will be loaded here -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('addEventModal')">Ləğv et</button>
+                <button class="btn-primary" onclick="saveEvent()">Yadda saxla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-tasks"></i> Yeni Tapşırıq</h3>
+                <span class="modal-close" onclick="closeModal('addTaskModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addTaskForm">
+                    <div class="form-group">
+                        <label>Tapşırıq adı</label>
+                        <input type="text" id="taskName" placeholder="Tapşırığın adı" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Təsvir</label>
+                        <textarea id="taskDescription" rows="3" placeholder="Tapşırığın təsviri..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Son tarix</label>
+                        <input type="date" id="taskDeadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioritet</label>
+                        <select id="taskPriority">
+                            <option value="low">Aşağı</option>
+                            <option value="medium" selected>Orta</option>
+                            <option value="high">Yüksək</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kateqoriya</label>
+                        <select id="taskCategory">
+                            <option value="attendance">Davamiyyət</option>
+                            <option value="discipline">Disciplina</option>
+                            <option value="meeting">Görüş</option>
+                            <option value="event">Tədbir</option>
+                            <option value="report">Hesabat</option>
+                            <option value="other">Digər</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('addTaskModal')">Ləğv et</button>
+                <button class="btn-primary" onclick="saveTask()">Yadda saxla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Yüklənir...</p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/az.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="mentor.js"></script>
+</body>
+</html>

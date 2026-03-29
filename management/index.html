@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rəhbərlik Paneli - Quba FRITL</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <div class="admin-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <h1>Quba FRITL - Rəhbərlik Paneli</h1>
+                    <p>Quba rayon fizika, riyaziyyat və informatika təmayüllü lisey</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-details">
+                    <strong id="managerName">Direktor Əhmədov İlqar</strong>
+                    <p id="managerEmail">rehber@qubafritl.edu.az</p>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Çıxış
+                </button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-target="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-target="statistics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Statistikalar</span>
+                </div>
+                <div class="menu-item" data-target="attendance">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Davamiyyət</span>
+                </div>
+                <div class="menu-item" data-target="academic-performance">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Akademik Performans</span>
+                </div>
+                <div class="menu-item" data-target="teachers-performance">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Müəllim Performansı</span>
+                </div>
+                <div class="menu-item" data-target="class-monitoring">
+                    <i class="fas fa-school"></i>
+                    <span>Sinif Monitorinqi</span>
+                </div>
+                <div class="menu-item" data-target="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Hesabatlar</span>
+                </div>
+                <div class="menu-item" data-target="events">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Tədbirlər</span>
+                </div>
+                <div class="menu-item" data-target="announcements">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Elanlar</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>© 2025 Quba FRITL</p>
+                <p class="version">v2.0</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Rəhbərlik Dashboard</h2>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Ümumi Şagirdlər</h3>
+                            <p class="stat-number" id="totalStudents">0</p>
+                            <p class="stat-desc">7 aktiv sinif</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Aktiv Müəllimlər</h3>
+                            <p class="stat-number" id="activeTeachers">0</p>
+                            <p class="stat-desc">12 müəllim</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Orta Davamiyyət</h3>
+                            <p class="stat-number" id="avgAttendance">0%</p>
+                            <p class="stat-desc">Bu ay</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Orta Qiymət</h3>
+                            <p class="stat-number" id="avgGrade">0.0</p>
+                            <p class="stat-desc">Son dövr</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Overview -->
+                <div class="quick-overview">
+                    <div class="overview-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Diqqət Tələb Edənlər</h3>
+                        <div class="warning-list" id="warningList">
+                            <!-- Warnings will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h3><i class="fas fa-trophy"></i> Ən Yaxşı Performans</h3>
+                        <div class="top-performers" id="topPerformers">
+                            <!-- Top performers will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-activities">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history"></i> Son Fəaliyyətlər</h3>
+                        <button class="btn-sm" onclick="refreshActivities()">
+                            <i class="fas fa-sync-alt"></i> Yenilə
+                        </button>
+                    </div>
+                    <div class="activities-list" id="activitiesList">
+                        <!-- Activities will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div id="statistics" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Ümumi Statistikalar</h2>
+                    <div>
+                        <button class="btn-primary" onclick="exportStatistics()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn-secondary" onclick="printStatistics()" style="margin-left: 10px;">
+                            <i class="fas fa-print"></i> Çap et
+                        </button>
+                    </div>
+                </div>
+
+                <div class="statistics-tabs">
+                    <button class="tab-btn active" onclick="showStatsTab('overviewTab')">Ümumi Baxış</button>
+                    <button class="tab-btn" onclick="showStatsTab('studentStatsTab')">Şagird Statistikası</button>
+                    <button class="tab-btn" onclick="showStatsTab('teacherStatsTab')">Müəllim Statistikası</button>
+                    <button class="tab-btn" onclick="showStatsTab('classStatsTab')">Sinif Statistikası</button>
+                </div>
+
+                <div class="tab-content active" id="overviewTab">
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-pie"></i> Şagird Cinsi Paylanması</h3>
+                            <div class="chart-container">
+                                <canvas id="genderChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-line"></i> Davamiyyət Trendi</h3>
+                            <div class="chart-container">
+                                <canvas id="attendanceTrendChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-bar"></i> Sinif Üzrə Orta Qiymət</h3>
+                            <div class="chart-container">
+                                <canvas id="classAvgChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3><i class="fas fa-calendar-alt"></i> Aylıq Davamiyyət</h3>
+                            <div class="chart-container">
+                                <canvas id="monthlyAttendanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="studentStatsTab">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="studentStatsSearch" placeholder="Şagird axtar..." 
+                                       onkeyup="searchStudentStats()">
+                            </div>
+                            <div class="table-filters">
+                                <select id="classFilterStats" onchange="filterStudentStats()">
+                                    <option value="">Bütün Siniflər</option>
+                                    <!-- Classes will be loaded here -->
+                                </select>
+                                <select id="performanceFilter" onchange="filterStudentStats()">
+                                    <option value="">Bütün Səviyyələr</option>
+                                    <option value="excellent">Əla (90-100)</option>
+                                    <option value="good">Yaxşı (75-89)</option>
+                                    <option value="satisfactory">Kafi (50-74)</option>
+                                    <option value="weak">Zəif (0-49)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Şagird</th>
+                                    <th>Sinif</th>
+                                    <th>Orta Qiymət</th>
+                                    <th>Davamiyyət</th>
+                                    <th>Davranış</th>
+                                    <th>Performans Səviyyəsi</th>
+                                    <th>Təfərrüat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentStatsTable">
+                                <!-- Student statistics will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="teacherStatsTab">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Müəllim</th>
+                                    <th>Fənn</th>
+                                    <th>Siniflər</th>
+                                    <th>Dərs Saatı</th>
+                                    <th>Orta Qiymət</th>
+                                    <th>Şagird Rəyi</th>
+                                    <th>Performans</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherStatsTable">
+                                <!-- Teacher statistics will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="classStatsTab">
+                    <div class="class-comparison">
+                        <div class="comparison-header">
+                            <h3><i class="fas fa-balance-scale"></i> Sinif Müqayisəsi</h3>
+                            <div class="comparison-controls">
+                                <select id="compareClass1">
+                                    <option value="">Birinci sinif</option>
+                                    <!-- Classes will be loaded here -->
+                                </select>
+                                <select id="compareClass2">
+                                    <option value="">İkinci sinif</option>
+                                    <!-- Classes will be loaded here -->
+                                </select>
+                                <button class="btn-primary" onclick="compareClasses()">
+                                    <i class="fas fa-balance-scale"></i> Müqayisə et
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-results" id="comparisonResults">
+                            <!-- Comparison results will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance -->
+            <div id="attendance" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-check"></i> Davamiyyət Monitorinqi</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('addAttendanceModal')">
+                            <i class="fas fa-plus"></i> Davamiyyət əlavə et
+                        </button>
+                        <button class="btn-secondary" onclick="exportAttendance()" style="margin-left: 10px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="attendance-filter">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tarix</label>
+                            <input type="date" id="attendanceDate" value="<?php echo date('Y-m-d'); ?>">
+                        </div>
+                        <div class="form-group">
+                            <label>Sinif</label>
+                            <select id="attendanceClass">
+                                <option value="">Bütün Siniflər</option>
+                                <!-- Classes will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fənn</label>
+                            <select id="attendanceSubject">
+                                <option value="">Bütün Fənlər</option>
+                                <!-- Subjects will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group" style="align-self: flex-end;">
+                            <button class="btn-primary" onclick="loadAttendance()">
+                                <i class="fas fa-search"></i> Yüklə
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Şagird</th>
+                                <th>Sinif</th>
+                                <th>Tarix</th>
+                                <th>Fənn</th>
+                                <th>Status</th>
+                                <th>Səbəb</th>
+                                <th>Qeyd</th>
+                                <th>Əməliyyat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable">
+                            <!-- Attendance records will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="attendance-summary">
+                    <h3><i class="fas fa-chart-pie"></i> Davamiyyət Xülasəsi</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <div class="summary-icon present">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="summary-info">
+                                <h4>İştirak</h4>
+                                <p class="summary-number" id="presentCount">0</p>
+                                <p class="summary-percent" id="presentPercent">0%</p>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="summary-icon absent">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="summary-info">
+                                <h4>Qeyri-iştirak</h4>
+                                <p class="summary-number" id="absentCount">0</p>
+                                <p class="summary-percent" id="absentPercent">0%</p>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="summary-icon late">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="summary-info">
+                                <h4>Gecikmə</h4>
+                                <p class="summary-number" id="lateCount">0</p>
+                                <p class="summary-percent" id="latePercent">0%</p>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="summary-icon excused">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <div class="summary-info">
+                                <h4>Üzrlü</h4>
+                                <p class="summary-number" id="excusedCount">0</p>
+                                <p class="summary-percent" id="excusedPercent">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Performance -->
+            <div id="academic-performance" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Akademik Performans</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('performanceReportModal')">
+                            <i class="fas fa-file-alt"></i> Hesabat yarat
+                        </button>
+                        <button class="btn-secondary" onclick="exportPerformance()" style="margin-left: 10px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="performance-filter">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Dövr</label>
+                            <select id="performancePeriod">
+                                <option value="current">Cari dövr</option>
+                                <option value="last">Keçən dövr</option>
+                                <option value="semester">Semestr</option>
+                                <option value="year">İl üzrə</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Sinif</label>
+                            <select id="performanceClass">
+                                <option value="">Bütün Siniflər</option>
+                                <!-- Classes will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fənn</label>
+                            <select id="performanceSubject">
+                                <option value="">Bütün Fənlər</option>
+                                <!-- Subjects will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group" style="align-self: flex-end;">
+                            <button class="btn-primary" onclick="loadPerformance()">
+                                <i class="fas fa-chart-line"></i> Analiz et
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-metrics">
+                    <div class="metric-card">
+                        <h3><i class="fas fa-calculator"></i> Ümumi Orta Qiymət</h3>
+                        <div class="metric-value" id="overallAverage">0.0</div>
+                        <div class="metric-change" id="overallChange">
+                            <i class="fas fa-arrow-up"></i> 0% keçən dövrə nisbətən
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h3><i class="fas fa-medal"></i> Ən Yüksək Orta</h3>
+                        <div class="metric-value" id="highestAverage">0.0</div>
+                        <div class="metric-class" id="highestClass">-</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h3><i class="fas fa-chart-bar"></i> Paylanma</h3>
+                        <div class="distribution">
+                            <div class="dist-item">
+                                <span class="dist-label">Əla (90-100)</span>
+                                <span class="dist-value" id="excellentDist">0%</span>
+                            </div>
+                            <div class="dist-item">
+                                <span class="dist-label">Yaxşı (75-89)</span>
+                                <span class="dist-value" id="goodDist">0%</span>
+                            </div>
+                            <div class="dist-item">
+                                <span class="dist-label">Kafi (50-74)</span>
+                                <span class="dist-value" id="satisfactoryDist">0%</span>
+                            </div>
+                            <div class="dist-item">
+                                <span class="dist-label">Zəif (0-49)</span>
+                                <span class="dist-value" id="weakDist">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-charts">
+                    <div class="chart-card large">
+                        <h3><i class="fas fa-chart-line"></i> Performans Trendi</h3>
+                        <div class="chart-container">
+                            <canvas id="performanceTrendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Fənn Üzrə Paylanma</h3>
+                        <div class="chart-container">
+                            <canvas id="subjectPerformanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container" style="margin-top: 30px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Şagird</th>
+                                <th>Sinif</th>
+                                <th>Ümumi Orta</th>
+                                <th>Riyaziyyat</th>
+                                <th>Fizika</th>
+                                <th>Kimya</th>
+                                <th>İnformatika</th>
+                                <th>Azərbaycan dili</th>
+                                <th>İngilis dili</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody id="performanceTable">
+                            <!-- Performance data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Teachers Performance -->
+            <div id="teachers-performance" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chalkboard-teacher"></i> Müəllim Performansı</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('teacherEvaluationModal')">
+                            <i class="fas fa-edit"></i> Qiymətləndirmə əlavə et
+                        </button>
+                        <button class="btn-secondary" onclick="exportTeacherPerformance()" style="margin-left: 10px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="teachers-grid">
+                    <!-- Teachers will be loaded here -->
+                </div>
+
+                <div class="table-container" style="margin-top: 30px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Müəllim</th>
+                                <th>Fənn</th>
+                                <th>Siniflər</th>
+                                <th>Dərs Saatı</th>
+                                <th>Orta Qiymət</th>
+                                <th>Davamiyyət</th>
+                                <th>Şagird Rəyi</th>
+                                <th>Rəhbərlik Qiyməti</th>
+                                <th>Ümumi Reytinq</th>
+                                <th>Əməliyyat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachersPerformanceTable">
+                            <!-- Teachers performance data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Class Monitoring -->
+            <div id="class-monitoring" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-school"></i> Sinif Monitorinqi</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('classObservationModal')">
+                            <i class="fas fa-eye"></i> Müşahidə əlavə et
+                        </button>
+                        <button class="btn-secondary" onclick="generateClassReport()" style="margin-left: 10px;">
+                            <i class="fas fa-file-pdf"></i> Sinif hesabatı
+                        </button>
+                    </div>
+                </div>
+
+                <div class="classes-overview">
+                    <!-- Classes overview will be loaded here -->
+                </div>
+
+                <div class="class-details">
+                    <div class="class-selector">
+                        <label>Sinif seçin:</label>
+                        <select id="selectedClass" onchange="loadClassDetails()">
+                            <option value="">Seçin</option>
+                            <!-- Classes will be loaded here -->
+                        </select>
+                    </div>
+
+                    <div class="class-tabs">
+                        <button class="tab-btn active" onclick="showClassTab('classInfoTab')">Ümumi Məlumat</button>
+                        <button class="tab-btn" onclick="showClassTab('classStudentsTab')">Şagirdlər</button>
+                        <button class="tab-btn" onclick="showClassTab('classPerformanceTab')">Performans</button>
+                        <button class="tab-btn" onclick="showClassTab('classAttendanceTab')">Davamiyyət</button>
+                        <button class="tab-btn" onclick="showClassTab('classObservationsTab')">Müşahidələr</button>
+                    </div>
+
+                    <div class="tab-content active" id="classInfoTab">
+                        <div class="class-info-card" id="classInfoCard">
+                            <!-- Class info will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="classStudentsTab">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Şagird</th>
+                                        <th>Orta Qiymət</th>
+                                        <th>Davamiyyət</th>
+                                        <th>Davranış</th>
+                                        <th>Valideyn</th>
+                                        <th>Əlaqə</th>
+                                        <th>Qeydlər</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="classStudentsTable">
+                                    <!-- Class students will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="classPerformanceTab">
+                        <div class="performance-charts">
+                            <div class="chart-card">
+                                <h3>Fənn üzrə orta qiymət</h3>
+                                <div class="chart-container">
+                                    <canvas id="classSubjectChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card">
+                                <h3>Aylıq performans trendi</h3>
+                                <div class="chart-container">
+                                    <canvas id="classMonthlyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="classAttendanceTab">
+                        <div class="attendance-chart">
+                            <h3>Aylıq davamiyyət statistikası</h3>
+                            <div class="chart-container">
+                                <canvas id="classAttendanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="classObservationsTab">
+                        <div class="observations-list" id="classObservationsList">
+                            <!-- Class observations will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports -->
+            <div id="reports" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-alt"></i> Hesabatlar</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('customReportModal')">
+                            <i class="fas fa-plus"></i> Xüsusi Hesabat
+                        </button>
+                        <button class="btn-success" onclick="generateAllReports()" style="margin-left: 10px;">
+                            <i class="fas fa-file-archive"></i> Bütün Hesabatlar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card" onclick="generateReport('attendance')">
+                        <div class="report-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>Davamiyyət Hesabatı</h3>
+                        <p>Aylıq, sinif və şagird üzrə davamiyyət statistikası</p>
+                        <div class="report-actions">
+                            <button class="btn-sm" onclick="event.stopPropagation(); previewReport('attendance')">
+                                <i class="fas fa-eye"></i> Ön baxış
+                            </button>
+                            <button class="btn-sm btn-success" onclick="event.stopPropagation(); exportReport('attendance')">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card" onclick="generateReport('academic')">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Akademik Hesabat</h3>
+                        <p>Sinif, fənn və şagird üzrə akademik performans</p>
+                        <div class="report-actions">
+                            <button class="btn-sm" onclick="event.stopPropagation(); previewReport('academic')">
+                                <i class="fas fa-eye"></i> Ön baxış
+                            </button>
+                            <button class="btn-sm btn-success" onclick="event.stopPropagation(); exportReport('academic')">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card" onclick="generateReport('teacher')">
+                        <div class="report-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Müəllim Hesabatı</h3>
+                        <p>Müəllim performansı və fəaliyyət statistikası</p>
+                        <div class="report-actions">
+                            <button class="btn-sm" onclick="event.stopPropagation(); previewReport('teacher')">
+                                <i class="fas fa-eye"></i> Ön baxış
+                            </button>
+                            <button class="btn-sm btn-success" onclick="event.stopPropagation(); exportReport('teacher')">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card" onclick="generateReport('financial')">
+                        <div class="report-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Maliyyə Hesabatı</h3>
+                        <p>Maliyyə axınları, ödənişlər və büdcə</p>
+                        <div class="report-actions">
+                            <button class="btn-sm" onclick="event.stopPropagation(); previewReport('financial')">
+                                <i class="fas fa-eye"></i> Ön baxış
+                            </button>
+                            <button class="btn-sm btn-success" onclick="event.stopPropagation(); exportReport('financial')">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card" onclick="generateReport('discipline')">
+                        <div class="report-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h3>İntizam Hesabatı</h3>
+                        <p>Davranış qeydləri və intizam hadisələri</p>
+                        <div class="report-actions">
+                            <button class="btn-sm" onclick="event.stopPropagation(); previewReport('discipline')">
+                                <i class="fas fa-eye"></i> Ön baxış
+                            </button>
+                            <button class="btn-sm btn-success" onclick="event.stopPropagation(); exportReport('discipline')">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-card" onclick="generateReport('parent')">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Valideyn Hesabatı</h3>
+                        <p>Valideyn əlaqələri və iştirak statistikası</p>
+                        <div class="report-actions">
+                            <button class="btn-sm" onclick="event.stopPropagation(); previewReport('parent')">
+                                <i class="fas fa-eye"></i> Ön baxış
+                            </button>
+                            <button class="btn-sm btn-success" onclick="event.stopPropagation(); exportReport('parent')">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-reports">
+                    <h3><i class="fas fa-history"></i> Son Hazırlanan Hesabatlar</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Hesabat adı</th>
+                                    <th>Növ</th>
+                                    <th>Tarix</th>
+                                    <th>Yaradan</th>
+                                    <th>Ölçü</th>
+                                    <th>Yüklə</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentReportsTable">
+                                <!-- Recent reports will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events -->
+            <div id="events" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Tədbir və Fəaliyyətlər</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('addEventModal')">
+                            <i class="fas fa-plus"></i> Tədbir əlavə et
+                        </button>
+                        <button class="btn-secondary" onclick="exportCalendar()" style="margin-left: 10px;">
+                            <i class="fas fa-download"></i> Təqvim
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-view">
+                    <div class="calendar-header">
+                        <button class="btn-sm" onclick="prevMonth()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentMonth">Yanvar 2025</h3>
+                        <button class="btn-sm" onclick="nextMonth()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar" id="calendar">
+                        <!-- Calendar will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="upcoming-events">
+                    <h3><i class="fas fa-clock"></i> Yaxınlaşan Tədbirlər</h3>
+                    <div class="events-list" id="upcomingEvents">
+                        <!-- Upcoming events will be loaded here -->
+                    </div>
+                </div>
+
+                                        <button class="action-btn" onclick="openSection('user-management')">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Yeni İstifadəçi</span>
+                        </button>
+                        <button class="action-btn" onclick="openSection('students')">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Şagird Əlavə Et</span>
+                        </button>
+                        <button class="action-btn" onclick="openSection('class-structure')">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Yeni Sinif Aç</span>
+                        </button>
+                        <button class="action-btn" onclick="generateReport()">
+                            <i class="fas fa-file-export"></i>
+                            <span>Hesabat Al</span>
+                        </button>
+                        <button class="action-btn" onclick="openSection('academic-year')">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Tədris İli Tənzimlə</span>
+                        </button>
+                        <button class="action-btn" onclick="backupSystem()">
+                            <i class="fas fa-database"></i>
+                            <span>Sistem Nüsxəsi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3><i class="fas fa-history"></i> Son Fəaliyyət</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>Səid Əliyev</strong> tərəfindən yeni istifadəçi yaradıldı</p>
+                                <span class="activity-time">10 dəqiqə əvvəl</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>9-B sinifi</strong> üçün dərs cədvəli yeniləndi</p>
+                                <span class="activity-time">1 saat əvvəl</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon info">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>Riyaziyyat 9</strong> fənninə yeni mövzu əlavə edildi</p>
+                                <span class="activity-time">3 saat əvvəl</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon primary">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p>Aylıq performans hesabatı avtomatik yaradıldı</p>
+                                <span class="activity-time">Günəş, 14:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management Section -->
+            <div id="user-management" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users-cog"></i> İstifadəçi İdarəetməsi</h2>
+                    <button class="btn-primary" onclick="showAddUserModal()">
+                        <i class="fas fa-plus"></i> Yeni İstifadəçi
+                    </button>
+                </div>
+                <div class="content-wrapper">
+                    <div class="filters">
+                        <input type="text" id="userSearch" placeholder="İstifadəçi adı, email və ya rol üzrə axtar..."
+                               onkeyup="filterUsers()">
+                        <select id="roleFilter" onchange="filterUsers()">
+                            <option value="">Bütün Rollar</option>
+                            <option value="admin">Admin</option>
+                            <option value="teacher">Müəllim</option>
+                            <option value="student">Şagird</option>
+                            <option value="parent">Valideyn</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>Ad Soyad</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Son Aktiv</th>
+                                    <th>Status</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- JavaScript ilə doldurulacaq -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roles & Permissions Section -->
+            <div id="roles-permissions" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-tag"></i> Rollar və İcazələr</h2>
+                </div>
+                <div class="content-wrapper">
+                    <div class="roles-grid">
+                        <!-- Rollar kartları burada yerləşəcək -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class/Fən Structure Section -->
+            <div id="class-structure" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-sitemap"></i> Sinif və Fənn Strukturu</h2>
+                </div>
+                <div class="content-wrapper">
+                    <!-- Sinif ağacı və idarəetmə interfeysi -->
+                </div>
+            </div>
+
+            <!-- Students Section -->
+            <div id="students" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-graduate"></i> Şagird İdarəetməsi</h2>
+                </div>
+                <div class="content-wrapper">
+                    <!-- Şagird cədvəli və əməliyyatlar -->
+                </div>
+            </div>
+
+            <!-- Academic Year Section -->
+            <div id="academic-year" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Tədris İli Tənzimləmələri</h2>
+                </div>
+                <div class="content-wrapper">
+                    <!-- Tədris ili konfiqurasiyası -->
+                </div>
+            </div>
+
+            <!-- System Logs Section -->
+            <div id="system-logs" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Sistem Logları</h2>
+                </div>
+                <div class="content-wrapper">
+                    <!-- Log axtarışı və cədvəli -->
+                </div>
+            </div>
+
+            <!-- System Settings Section -->
+            <div id="settings" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Sistem Ayarları</h2>
+                </div>
+                <div class="content-wrapper">
+                    <!-- Konfiqurasiya formaları -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Yeni İstifadəçi</h3>
+                <span class="close" onclick="closeModal('addUserModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <label for="newUserName">Ad Soyad *</label>
+                        <input type="text" id="newUserName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newUserEmail">Email *</label>
+                        <input type="email" id="newUserEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newUserRole">Rol *</label>
+                        <select id="newUserRole" required>
+                            <option value="">Seçin</option>
+                            <option value="admin">Admin</option>
+                            <option value="teacher">Müəllim</option>
+                            <option value="student">Şagird</option>
+                            <option value="parent">Valideyn</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newUserPassword">Şifrə *</label>
+                        <input type="password" id="newUserPassword" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('addUserModal')">Ləğv et</button>
+                <button class="btn-primary" onclick="addNewUser()">Yarat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // Dinamik Saat
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('currentTime').textContent = 
+                now.toLocaleDateString('az-AZ', options);
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Bölmələri dəyiş
+        function openSection(sectionId) {
+            // Aktiv menyu elementini dəyiş
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === sectionId) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Aktiv kontent bölməsini dəyiş
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+                if (section.id === sectionId) {
+                    section.classList.add('active');
+                }
+            });
+        }
+
+        // Menyu klik hadisəsi
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                openSection(target);
+            });
+        });
+
+        // Modal funksiyaları
+        function showAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Statistik məlumatları yüklə (nümunə)
+        function loadDashboardStats() {
+            // Burada real API çağırışı olardı
+            document.getElementById('totalUsers').textContent = '147';
+            document.getElementById('activeTeachers').textContent = '12';
+            document.getElementById('activeClasses').textContent = '7';
+        }
+
+        // Çıxış funksiyası
+        function logout() {
+            if (confirm('Hesabdan çıxmaq istədiyinizə əminsiniz?')) {
+                // Tokeni sil və login səhifəsinə yönləndir
+                localStorage.removeItem('adminToken');
+                window.location.href = '../login.html';
+            }
+        }
+
+        // Sürətli əməliyyat funksiyaları
+        function generateReport() {
+            alert('Hesabat generasiya funksiyası aktivləşdirildi. Bu, real tətbiqdə PDF yaradacaq.');
+        }
+
+        function backupSystem() {
+            if (confirm('Sistem nüsxəsi yaradılsın?')) {
+                alert('Nüsxə yaradılma prosesi başladı...');
+            }
+        }
+
+        // İstifadəçiləri filtrlə
+        function filterUsers() {
+            const searchText = document.getElementById('userSearch').value.toLowerCase();
+            const roleFilter = document.getElementById('roleFilter').value;
+            
+            // Burada real filtr məntiqi olardı
+            console.log('Axtarış:', searchText, 'Rol:', roleFilter);
+        }
+
+        // Yeni istifadəçi əlavə et
+        function addNewUser() {
+            const name = document.getElementById('newUserName').value;
+            const email = document.getElementById('newUserEmail').value;
+            const role = document.getElementById('newUserRole').value;
+            const password = document.getElementById('newUserPassword').value;
+
+            if (!name || !email || !role || !password) {
+                alert('Zəhmət olmasa bütün tələb olunan sahələri doldurun.');
+                return;
+            }
+
+            // Burada API çağırışı olardı
+            alert(`${name} adlı yeni istifadəçi əlavə edildi (${role})`);
+            closeModal('addUserModal');
+            document.getElementById('addUserForm').reset();
+        }
+
+        // Səhifə yüklənəndə
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardStats();
+            
+            // Modal kliklə bağla
+            window.onclick = function(event) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (event.target == modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+<!-- Modal konteyneri əlavə et -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Script fayllarını düzgün sıra ilə əlavə et -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="management.js"></script>
+
+<!-- Eski admin.js ssenarilərini sil və yalnız management.js istifadə et -->
+<!-- Xüsusi modal və digər elementləri əlavə et -->

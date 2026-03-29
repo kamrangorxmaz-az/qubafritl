@@ -1,0 +1,71 @@
+// Demo istifadəçiləri yarat
+function createDemoUsers() {
+    const demoUsers = [
+        {
+            id: 1,
+            username: 'admin_fril',
+            password: 'Admin2023!',
+            name: 'Sistem Admini',
+            fullName: 'Sistem Admini',
+            role: 'admin',
+            email: 'admin@qubafritl.edu.az',
+            phone: '+994 50 123 45 67',
+            status: 'active',
+            createdAt: new Date().toISOString(),
+            lastLogin: null
+        },
+        {
+            id: 2,
+            username: 'muellim_eli',
+            password: 'Muellim123',
+            name: 'Eli Veliyev',
+            fullName: 'Eli Əli oğlu Veliyev',
+            role: 'teacher',
+            email: 'e.veliyev@qubafritl.edu.az',
+            phone: '+994 55 234 56 78',
+            status: 'active',
+            createdAt: new Date().toISOString(),
+            lastLogin: null,
+            subjects: ['MATH', 'FIZIKA'],
+            classes: ['5A', '5B', '6A']
+        },
+        {
+            id: 3,
+            username: 'rehber_sevinc',
+            password: 'Rehber123',
+            name: 'Sevinc Qasımova',
+            fullName: 'Sevinc Qasım qızı Qasımova',
+            role: 'management',
+            email: 's.qasimova@qubafritl.edu.az',
+            phone: '+994 70 345 67 89',
+            status: 'active',
+            createdAt: new Date().toISOString(),
+            lastLogin: null
+        },
+        {
+            id: 4,
+            username: 'terbiyeci_kamran',
+            password: 'Terbiyeci123',
+            name: 'Kamran Əliyev',
+            fullName: 'Kamran Kamran oğlu Əliyev',
+            role: 'mentor',
+            email: 'k.aliyev@qubafritl.edu.az',
+            phone: '+994 51 456 78 90',
+            status: 'active',
+            createdAt: new Date().toISOString(),
+            lastLogin: null,
+            classes: ['5A', '5B', '6A']
+        },
+        {
+            id: 5,
+            username: 'valideyn_mehemmed',
+            password: 'Valideyn123',
+            name: 'Məhəmməd Rzayev',
+            fullName: 'Məhəmməd Rza oğlu Rzayev',
+            role: 'parent',
+            email: 'm.rzayev@qubafritl.edu.az',
+            phone: '+994 77 567 89 01',
+            status: 'active',
+            createdAt: new Date().toISOString(),
+            lastLogin: null,
+            students: ['1001', '1002']

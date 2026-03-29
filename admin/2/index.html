@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - Quba FRITL</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <div class="admin-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <h1>Quba FRITL - Admin Paneli</h1>
+                    <p>Quba rayon fizika, riyaziyyat və informatika təmayüllü lisey</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-details">
+                    <strong id="adminName">Sistem Admini</strong>
+                    <p id="adminEmail">admin@qubafritl.edu.az</p>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Çıxış
+                </button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-target="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-target="user-management">
+                    <i class="fas fa-users-cog"></i>
+                    <span>İstifadəçilər</span>
+                </div>
+                <div class="menu-item" data-target="roles-permissions">
+                    <i class="fas fa-user-tag"></i>
+                    <span>Rollar</span>
+                </div>
+                <div class="menu-item" data-target="class-structure">
+                    <i class="fas fa-sitemap"></i>
+                    <span>Sinif/Fənn</span>
+                </div>
+                <div class="menu-item" data-target="students">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Şagirdlər</span>
+                </div>
+                <div class="menu-item" data-target="academic-year">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Tədris İli</span>
+                </div>
+                <div class="menu-item" data-target="system-logs">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Sistem Logları</span>
+                </div>
+                <div class="menu-item" data-target="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Sistem Ayarları</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>© 2025 Quba FRITL</p>
+                <p class="version">v2.0</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Ümumi İstifadəçilər</h3>
+                            <p class="stat-number" id="totalUsers">0</p>
+                            <p class="stat-desc">5 fərqli rol</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Aktiv Müəllimlər</h3>
+                            <p class="stat-number" id="activeTeachers">0</p>
+                            <p class="stat-desc">12 müəllim</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Aktiv Siniflər</h3>
+                            <p class="stat-number" id="activeClasses">0</p>
+                            <p class="stat-desc">7 sinif</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Formativ Qeydlər</h3>
+                            <p class="stat-number" id="formativeNotes">156</p>
+                            <p class="stat-desc">Bu həftə</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Sürətli Əməliyyatlar</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="showModal('addUserModal')">
+                            <i class="fas fa-user-plus"></i>
+                            <span>İstifadəçi əlavə et</span>
+                        </button>
+                        <button class="action-btn" onclick="importStudentsCSV()">
+                            <i class="fas fa-file-import"></i>
+                            <span>Şagird import et</span>
+                        </button>
+                        <button class="action-btn" onclick="showModal('addClassModal')">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Sinif əlavə et</span>
+                        </button>
+                        <button class="action-btn" onclick="showModal('addSubjectModal')">
+                            <i class="fas fa-book-open"></i>
+                            <span>Fənn əlavə et</span>
+                        </button>
+                        <button class="action-btn" onclick="generateReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Hesabat yarat</span>
+                        </button>
+                        <button class="action-btn" onclick="backupSystem()">
+                            <i class="fas fa-database"></i>
+                            <span>Sistem backup</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-activities">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history"></i> Son Fəaliyyətlər</h3>
+                        <button class="btn-sm" onclick="refreshActivities()">
+                            <i class="fas fa-sync-alt"></i> Yenilə
+                        </button>
+                    </div>
+                    <div class="activities-list" id="activitiesList">
+                        <!-- Activities will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div id="user-management" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users-cog"></i> İstifadəçi İdarəetməsi</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('addUserModal')">
+                            <i class="fas fa-user-plus"></i> Yeni İstifadəçi
+                        </button>
+                        <button class="btn-secondary" onclick="exportUsers()" style="margin-left: 10px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="userSearch" placeholder="İstifadəçi axtar..." 
+                                   onkeyup="searchUsers()">
+                        </div>
+                        <div class="table-filters">
+                            <select id="userRoleFilter" onchange="filterUsers()">
+                                <option value="">Bütün Rollar</option>
+                                <option value="admin">Admin</option>
+                                <option value="management">Rəhbərlik</option>
+                                <option value="teacher">Müəllim</option>
+                                <option value="mentor">Tərbiyəçi</option>
+                                <option value="parent">Valideyn</option>
+                            </select>
+                            <select id="userStatusFilter" onchange="filterUsers()">
+                                <option value="">Bütün Statuslar</option>
+                                <option value="active">Aktiv</option>
+                                <option value="inactive">Deaktiv</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>İstifadəçi adı</th>
+                                <th>Ad Soyad</th>
+                                <th>Rol</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Son giriş</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Roles & Permissions -->
+            <div id="roles-permissions" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-tag"></i> Rol və İcazələr</h2>
+                    <button class="btn-primary" onclick="showModal('addRoleModal')">
+                        <i class="fas fa-plus"></i> Yeni Rol
+                    </button>
+                </div>
+
+                <div class="roles-grid" id="rolesGrid">
+                    <!-- Rollar JavaScript ilə yüklənəcək -->
+                </div>
+            </div>
+
+            <!-- Class & Subject Structure -->
+            <div id="class-structure" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-sitemap"></i> Sinif və Fənn Strukturu</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('addClassModal')">
+                            <i class="fas fa-plus-circle"></i> Sinif
+                        </button>
+                        <button class="btn-secondary" onclick="showModal('addSubjectModal')" style="margin-left: 10px;">
+                            <i class="fas fa-book-open"></i> Fənn
+                        </button>
+                    </div>
+                </div>
+
+                <div class="structure-tabs">
+                    <button class="tab-btn active" onclick="showTab('classesTab')">Siniflər</button>
+                    <button class="tab-btn" onclick="showTab('subjectsTab')">Fənlər</button>
+                    <button class="tab-btn" onclick="showTab('assignmentsTab')">Təyinatlar</button>
+                </div>
+
+                <div class="tab-content active" id="classesTab">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Sinif</th>
+                                    <th>Səviyyə</th>
+                                    <th>Şagird sayı</th>
+                                    <th>Rəhbər müəllim</th>
+                                    <th>Fənlər</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classesTable">
+                                <!-- Classes will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="subjectsTab">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Fənn adı</th>
+                                    <th>Kodu</th>
+                                    <th>Kateqoriya</th>
+                                    <th>Həftəlik saat</th>
+                                    <th>Siniflər</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectsTable">
+                                <!-- Subjects will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="assignmentsTab">
+                    <div class="form-card">
+                        <h3><i class="fas fa-link"></i> Müəllim-Sinif-Fənn Təyinatları</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Müəllim seçin</label>
+                                <select id="teacherSelect">
+                                    <!-- Teachers will be loaded here -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Sinif seçin</label>
+                                <select id="classSelect">
+                                    <!-- Classes will be loaded here -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fənn seçin</label>
+                                <select id="subjectSelect">
+                                    <!-- Subjects will be loaded here -->
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="assignTeacher()">
+                            <i class="fas fa-link"></i> Təyin et
+                        </button>
+                        
+                        <div class="table-container" style="margin-top: 20px;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Müəllim</th>
+                                        <th>Sinif</th>
+                                        <th>Fənn</th>
+                                        <th>Təyin tarixi</th>
+                                        <th>Əməliyyatlar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="assignmentsTable">
+                                    <!-- Assignments will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Database -->
+            <div id="students" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-graduate"></i> Şagird Bazası</h2>
+                    <div>
+                        <button class="btn-primary" onclick="showModal('addStudentModal')">
+                            <i class="fas fa-user-plus"></i> Şagird əlavə et
+                        </button>
+                        <button class="btn-secondary" onclick="importStudentsCSV()" style="margin-left: 10px;">
+                            <i class="fas fa-file-import"></i> CSV Import
+                        </button>
+                        <button class="btn-success" onclick="exportStudents()" style="margin-left: 10px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="import-box" onclick="importStudentsCSV()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Şagirdləri Excel/CSV faylı ilə import edin</h3>
+                    <p>Faylı bura sürüşdürün və ya klikləyin</p>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="studentSearch" placeholder="Şagird axtar..." 
+                                   onkeyup="searchStudents()">
+                        </div>
+                        <div class="table-filters">
+                            <select id="classFilter" onchange="filterStudents()">
+                                <option value="">Bütün Siniflər</option>
+                                <!-- Classes will be loaded here -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>Sinif</th>
+                                <th>Doğum tarixi</th>
+                                <th>Valideyn</th>
+                                <th>Telefon</th>
+                                <th>Email</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable">
+                            <!-- Students will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Academic Year -->
+            <div id="academic-year" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Tədris İli Ayarları</h2>
+                    <button class="btn-primary" onclick="showModal('addAcademicYearModal')">
+                        <i class="fas fa-plus"></i> Yeni Tədris İli
+                    </button>
+                </div>
+
+                <div class="form-card">
+                    <h3><i class="fas fa-calendar-day"></i> <span id="currentAcademicYearName">2025-2026 Tədris ili</span></h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tədris ili adı</label>
+                            <input type="text" id="academicYearName" value="2025-2026 Tədris ili">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="academicYearStatus">
+                                <option value="active" selected>Aktiv</option>
+                                <option value="planned">Planlaşdırılıb</option>
+                                <option value="completed">Tamamlanıb</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Başlama tarixi</label>
+                            <input type="date" id="startDate" value="2025-09-15">
+                        </div>
+                        <div class="form-group">
+                            <label>Bitmə tarixi</label>
+                            <input type="date" id="endDate" value="2026-06-15">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tədris həftələri (avtomatik generasiya)</label>
+                        <div class="button-group">
+                            <button class="btn-secondary" onclick="generateWeeks()">
+                                <i class="fas fa-calendar-week"></i> Həftələri Generasiya et
+                            </button>
+                            <button class="btn-success" onclick="saveAcademicYear()" style="margin-left: 10px;">
+                                <i class="fas fa-save"></i> Yadda saxla
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="weeksList" style="margin-top: 30px;">
+                        <h4><i class="fas fa-list-ol"></i> Həftə Cədvəli</h4>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Həftə №</th>
+                                        <th>Başlama tarixi</th>
+                                        <th>Bitmə tarixi</th>
+                                        <th>Status</th>
+                                        <th>Qeydlər</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="weeksTable">
+                                    <!-- Weeks will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Logs -->
+            <div id="system-logs" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Sistem Logları</h2>
+                    <div>
+                        <button class="btn-primary" onclick="exportLogs()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn-danger" onclick="clearOldLogs()" style="margin-left: 10px;">
+                            <i class="fas fa-trash"></i> Köhnə logları sil
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-card">
+                    <h3><i class="fas fa-filter"></i> Filter Seçimləri</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Başlama tarixi</label>
+                            <input type="date" id="logStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Bitmə tarixi</label>
+                            <input type="date" id="logEndDate">
+                        </div>
+                        <div class="form-group">
+                            <label>İstifadəçi</label>
+                            <select id="logUser">
+                                <option value="">Hamısı</option>
+                                <!-- Users will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fəaliyyət növü</label>
+                            <select id="logAction">
+                                <option value="">Hamısı</option>
+                                <option value="login">Giriş</option>
+                                <option value="add">Əlavə etmə</option>
+                                <option value="edit">Redaktə</option>
+                                <option value="delete">Silmə</option>
+                                <option value="system">Sistem</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="align-self: flex-end;">
+                            <button class="btn-primary" onclick="filterLogs()">
+                                <i class="fas fa-filter"></i> Filter et
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tarix/Saat</th>
+                                <th>İstifadəçi</th>
+                                <th>Fəaliyyət</th>
+                                <th>IP Ünvanı</th>
+                                <th>Detallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTable">
+                            <!-- Logs will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- System Settings -->
+            <div id="settings" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Sistem Ayarları</h2>
+                    <button class="btn-success" onclick="saveSettings()">
+                        <i class="fas fa-save"></i> Ayarları Yadda saxla
+                    </button>
+                </div>
+
+                <div class="settings-tabs">
+                    <button class="tab-btn active" onclick="showSettingsTab('generalTab')">Ümumi</button>
+                    <button class="tab-btn" onclick="showSettingsTab('securityTab')">Təhlükəsizlik</button>
+                    <button class="tab-btn" onclick="showSettingsTab('backupTab')">Backup</button>
+                    <button class="tab-btn" onclick="showSettingsTab('emailTab')">Email</button>
+                    <button class="tab-btn" onclick="showSettingsTab('notificationTab')">Bildirişlər</button>
+                </div>
+
+                <div class="settings-content active" id="generalTab">
+                    <div class="form-card">
+                        <h3><i class="fas fa-school"></i> Məktəb Məlumatları</h3>
+                        <div class="form-group">
+                            <label>Məktəb adı</label>
+                            <input type="text" id="schoolName" value="Quba rayon fizika, riyaziyyat və informatika təmayüllü lisey">
+                        </div>
+                        <div class="form-group">
+                            <label>Ünvan</label>
+                            <input type="text" id="schoolAddress" value="Quba rayonu, Azərbaycan prospekti">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Telefon</label>
+                                <input type="text" id="schoolPhone" value="+994 77 335 66 60">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="schoolEmail" value="Guba.lisey@edu.gov.az">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3><i class="fas fa-calendar"></i> Sistem Vaxtı</h3>
+                        <div class="form-group">
+                            <label>Saat qurşağı</label>
+                            <select id="timezone">
+                                <option value="+04:00" selected>Bakı vaxtı (UTC+4)</option>
+                                <option value="+03:00">İstanbul vaxtı (UTC+3)</option>
+                                <option value="+05:00">Moskva vaxtı (UTC+5)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tarix formatı</label>
+                            <select id="dateFormat">
+                                <option value="DD.MM.YYYY" selected>DD.MM.YYYY (31.12.2025)</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD (2025-12-31)</option>
+                                <option value="MM/DD/YYYY">MM/DD/YYYY (12/31/2025)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-content" id="securityTab">
+                    <div class="form-card">
+                        <h3><i class="fas fa-shield-alt"></i> Təhlükəsizlik Ayarları</h3>
+                        <div class="form-group">
+                            <label>Minimum şifrə uzunluğu</label>
+                            <input type="number" id="minPasswordLength" value="8" min="6" max="20">
+                        </div>
+                        <div class="form-group">
+                            <label>Maksimum uğursuz giriş cəhdi</label>
+                            <input type="number" id="maxLoginAttempts" value="5" min="1" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Session müddəti (dəqiqə)</label>
+                            <input type="number" id="sessionTimeout" value="30" min="5" max="480">
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="requireTwoFactor" checked>
+                            <label for="requireTwoFactor">İki faktorlu autentifikasiya tələb et (adminlər üçün)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-content" id="backupTab">
+                    <div class="form-card">
+                        <h3><i class="fas fa-database"></i> Backup Ayarları</h3>
+                        <div class="form-group">
+                            <label>Avtomatik backup tezliyi</label>
+                            <select id="backupFrequency">
+                                <option value="daily">Gündəlik</option>
+                                <option value="weekly" selected>Həftəlik</option>
+                                <option value="monthly">Aylıq</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Backup saxlanma müddəti (gün)</label>
+                            <input type="number" id="backupRetention" value="30" min="7" max="365">
+                        </div>
+                        <div class="button-group">
+                            <button class="btn-primary" onclick="createBackup()">
+                                <i class="fas fa-save"></i> Backup yarat
+                            </button>
+                            <button class="btn-secondary" onclick="restoreBackup()" style="margin-left: 10px;">
+                                <i class="fas fa-history"></i> Backup-dan bərpa et
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-content" id="emailTab">
+                    <div class="form-card">
+                        <h3><i class="fas fa-envelope"></i> Email Server Ayarları</h3>
+                        <div class="form-group">
+                            <label>SMTP Server</label>
+                            <input type="text" id="smtpServer" value="smtp.gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>SMTP Port</label>
+                            <input type="number" id="smtpPort" value="587">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email adresi</label>
+                                <input type="email" id="smtpEmail" value="noreply@qubafritl.edu.az">
+                            </div>
+                            <div class="form-group">
+                                <label>Şifrə</label>
+                                <input type="password" id="smtpPassword" placeholder="Şifrə daxil edin">
+                            </div>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="smtpSSL" checked>
+                            <label for="smtpSSL">SSL/TLS istifadə et</label>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3><i class="fas fa-paper-plane"></i> Avtomatik Email Göndərmə</h3>
+                        <div class="form-check">
+                            <input type="checkbox" id="emailGrades" checked>
+                            <label for="emailGrades">Yeni qiymət əlavə edildikdə valideynlərə bildiriş göndər</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="emailAttendance" checked>
+                            <label for="emailAttendance">Davamiyyət problemində valideynlərə bildiriş göndər</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="emailBehavior" checked>
+                            <label for="emailBehavior">Davranış qeydi əlavə edildikdə valideynlərə bildiriş göndər</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="emailEvents">
+                            <label for="emailEvents">Məktəb tədbirləri haqqında bildiriş göndər</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-content" id="notificationTab">
+                    <div class="form-card">
+                        <h3><i class="fas fa-bell"></i> Sistem Bildirişləri</h3>
+                        <div class="form-group">
+                            <label>Bildiriş üsulları</label>
+                            <div class="permissions-grid">
+                                <div class="form-check">
+                                    <input type="checkbox" id="notifyEmail" checked>
+                                    <label for="notifyEmail">Email bildirişləri</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" id="notifySMS">
+                                    <label for="notifySMS">SMS bildirişləri</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" id="notifyPush">
+                                    <label for="notifyPush">Push bildirişləri</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Bildiriş tezliyi</label>
+                            <select id="notificationFrequency">
+                                <option value="real-time">Real-time (dərhal)</option>
+                                <option value="daily" selected>Gündəlik xülasə</option>
+                                <option value="weekly">Həftəlik xülasə</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3><i class="fas fa-user-clock"></i> Vaxtlanmış Bildirişlər</h3>
+                        <div class="form-group">
+                            <label>Bildiriş saatı</label>
+                            <input type="time" id="notificationTime" value="18:00">
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="notifyWeekends">
+                            <label for="notifyWeekends">Həftə sonları bildiriş göndər</label>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3><i class="fas fa-broadcast-tower"></i> Bildiriş Şablonları</h3>
+                        <div class="form-group">
+                            <label>Valideyn bildirişi</label>
+                            <textarea id="parentTemplate" rows="4" placeholder="Bildiriş şablonu...">
+Sizin uşağınız {student_name} haqqında yeni məlumat:
+{notification_type}: {details}
+Tarix: {date}
+Quba FRITL idarəetməsi</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Müəllim bildirişi</label>
+                            <textarea id="teacherTemplate" rows="3" placeholder="Bildiriş şablonu...">
+Sayın {teacher_name},
+{notification_details}
+Quba FRITL idarəetməsi</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Elements -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Yeni İstifadəçi</h3>
+                <button class="close-btn" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newUsername">İstifadəçi adı *</label>
+                            <input type="text" id="newUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Şifrə *</label>
+                            <input type="password" id="newPassword" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Ad Soyad *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userRole">Rol *</label>
+                            <select id="userRole" required>
+                                <option value="">Seçin</option>
+                                <option value="admin">Admin</option>
+                                <option value="management">Rəhbərlik</option>
+                                <option value="teacher">Müəllim</option>
+                                <option value="mentor">Tərbiyəçi</option>
+                                <option value="parent">Valideyn</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userEmail">Email</label>
+                            <input type="email" id="userEmail">
+                        </div>
+                        <div class="form-group">
+                            <label for="userPhone">Telefon</label>
+                            <input type="tel" id="userPhone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userStatus">Status</label>
+                        <select id="userStatus">
+                            <option value="active">Aktiv</option>
+                            <option value="inactive">Deaktiv</option>
+                            <option value="pending">Gözləmədə</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" onclick="addNewUser()">Yadda saxla</button>
+                <button class="btn-danger" onclick="closeModal('addUserModal')">Ləğv et</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addRoleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-tag"></i> Yeni Rol</h3>
+                <button class="close-btn" onclick="closeModal('addRoleModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addRoleForm">
+                    <div class="form-group">
+                        <label for="roleName">Rol adı *</label>
+                        <input type="text" id="roleName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roleCode">Rol kodu *</label>
+                        <input type="text" id="roleCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label>İcazələr</label>
+                        <div class="permissions-grid">
+                            <div class="form-check">
+                                <input type="checkbox" id="permUsers" checked>
+                                <label for="permUsers">İstifadəçi idarəetməsi</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" id="permStudents" checked>
+                                <label for="permStudents">Şagird idarəetməsi</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" id="permClasses" checked>
+                                <label for="permClasses">Sinif idarəetməsi</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" id="permGrades" checked>
+                                <label for="permGrades">Qiymətləndirmə</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" id="permReports" checked>
+                                <label for="permReports">Hesabatlar</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" onclick="saveNewRole()">Yadda saxla</button>
+                <button class="btn-danger" onclick="closeModal('addRoleModal')">Ləğv et</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addClassModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Yeni Sinif</h3>
+                <button class="close-btn" onclick="closeModal('addClassModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addClassForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="className">Sinif adı *</label>
+                            <input type="text" id="className" placeholder="5A" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="classLevel">Səviyyə *</label>
+                            <select id="classLevel" required>
+                                <option value="">Seçin</option>
+                                <option value="5">5-ci sinif</option>
+                                <option value="6">6-cı sinif</option>
+                                <option value="7">7-ci sinif</option>
+                                <option value="8">8-ci sinif</option>
+                                <option value="9">9-cu sinif</option>
+                                <option value="10">10-cu sinif</option>
+                                <option value="11">11-ci sinif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="classTeacher">Rəhbər müəllim</label>
+                            <select id="classTeacher">
+                                <option value="">Seçin</option>
+                                <!-- Teachers will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxStudents">Maksimum şagird sayı</label>
+                            <input type="number" id="maxStudents" value="30" min="10" max="40">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" onclick="saveNewClass()">Yadda saxla</button>
+                <button class="btn-danger" onclick="closeModal('addClassModal')">Ləğv et</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addSubjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-book-open"></i> Yeni Fənn</h3>
+                <button class="close-btn" onclick="closeModal('addSubjectModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addSubjectForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subjectName">Fənn adı *</label>
+                            <input type="text" id="subjectName" placeholder="Riyaziyyat" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectCode">Fənn kodu *</label>
+                            <input type="text" id="subjectCode" placeholder="MATH" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subjectCategory">Kateqoriya</label>
+                            <select id="subjectCategory">
+                                <option value="science">Elm</option>
+                                <option value="language">Dil</option>
+                                <option value="humanities">Humanitar</option>
+                                <option value="art">İncəsənət</option>
+                                <option value="sport">İdman</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectHours">Həftəlik saat</label>
+                            <input type="number" id="subjectHours" value="4" min="1" max="10">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" onclick="saveNewSubject()">Yadda saxla</button>
+                <button class="btn-danger" onclick="closeModal('addSubjectModal')">Ləğv et</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Yeni Şagird</h3>
+                <button class="close-btn" onclick="closeModal('addStudentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addStudentForm">
+                    <div class="form-group">
+                        <label for="studentName">Ad Soyad *</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentClass">Sinif *</label>
+                            <select id="studentClass" required>
+                                <option value="">Seçin</option>
+                                <!-- Siniflər buraya yüklənəcək -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentBirthDate">Doğum tarixi</label>
+                            <input type="date" id="studentBirthDate">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentParent">Valideyn adı</label>
+                            <input type="text" id="studentParent">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentParentPhone">Valideyn telefonu</label>
+                            <input type="tel" id="studentParentPhone">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">Email</label>
+                        <input type="email" id="studentEmail">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" onclick="saveNewStudent()">Yadda saxla</button>
+                <button class="btn-danger" onclick="closeModal('addStudentModal')">Ləğv et</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addAcademicYearModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Yeni Tədris İli</h3>
+                <button class="close-btn" onclick="closeModal('addAcademicYearModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addAcademicYearForm">
+                    <div class="form-group">
+                        <label for="newAcademicYearName">Tədris ili adı *</label>
+                        <input type="text" id="newAcademicYearName" placeholder="2026-2027 Tədris ili" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newStartDate">Başlama tarixi *</label>
+                            <input type="date" id="newStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newEndDate">Bitmə tarixi *</label>
+                            <input type="date" id="newEndDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newAcademicYearStatus">Status</label>
+                        <select id="newAcademicYearStatus">
+                            <option value="planned">Planlaşdırılıb</option>
+                            <option value="active">Aktiv</option>
+                            <option value="completed">Tamamlanıb</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" onclick="saveNewAcademicYear()">Yadda saxla</button>
+                <button class="btn-danger" onclick="closeModal('addAcademicYearModal')">Ləğv et</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="importStudentsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-import"></i> Şagirdləri Import Et</h3>
+                <button class="close-btn" onclick="closeModal('importStudentsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="import-instructions">
+                    <h4><i class="fas fa-info-circle"></i> Tələblər:</h4>
+                    <ul>
+                        <li>Fayl CSV formatında olmalıdır</li>
+                        <li>Sütün başlıqları: name, class, birthDate, parent, parentPhone, email</li>
+                        <li>Mütləq sütünlar: name, class</li>
+                        <li>Nümunə format:
+                            <pre>
+name,class,birthDate,parent,parentPhone,email
+Əli Hüseynov,5A,2015-03-15,Rəşad Hüseynov,+994501234567,ali@example.com
+Aysel Məmmədova,5A,2015-06-20,Nərmin Məmmədova,+994502345678,aysel@example.com
+                            </pre>
+                        </li>
+                    </ul>
+                </div>
+                <div class="import-area" onclick="importStudentsCSV()">
+                    <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                    <h4>CSV Faylını Seçin</h4>
+                    <p>Faylı bura sürüşdürün və ya klikləyin</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="importStudentsCSV()">
+                    <i class="fas fa-upload"></i> Fayl Seç
+                </button>
+                <button class="btn-danger" onclick="closeModal('importStudentsModal')">Bağla</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

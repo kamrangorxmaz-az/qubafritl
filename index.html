@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quba FRITL - Elektron Qiymətləndirmə Jurnalı</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="assets/logo.png" alt="Quba FRITL Logo" class="logo">
+                <h1>Quba FRITL</h1>
+                <p>Quba rayon fizika, riyaziyyat və informatika təmayüllü liseyi</p>
+                <h2>Elektron Qiymətləndirmə Jurnalı</h2>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> İstifadəçi adı</label>
+                    <input type="text" id="username" name="username" required placeholder="Istifadəçi adınızı daxil edin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Şifrə</label>
+                    <input type="password" id="password" name="password" required placeholder="Şifrənizi daxil edin">
+                    <span class="toggle-password" onclick="togglePassword()">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role"><i class="fas fa-user-tag"></i> Rol</label>
+                    <select id="role" name="role" required>
+                        <option value="">Rolunuzu seçin</option>
+                        <option value="admin">Admin</option>
+                        <option value="management">Rəhbərlik</option>
+                        <option value="teacher">Müəllim</option>
+                        <option value="mentor">Tərbiyəçi</option>
+                        <option value="parent">Valideyn</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Daxil ol
+                </button>
+                
+                <div class="login-footer">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Yadda saxla</label>
+                    </div>
+                    <a href="#" class="forgot-password">Şifrəni unutdum?</a>
+                </div>
+            </form>
+            
+            <div class="system-info">
+                <div class="info-card">
+                    <i class="fas fa-users"></i>
+                    <h3>45+ Müəllim</h3>
+                    <p>Peşəkar pedaqoji heyət</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>500+ Şagird</h3>
+                    <p>5-11-ci siniflər</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>100% Effektivlik</h3>
+                    <p>Elektron qiymətləndirmə</p>
+                </div>
+            </div>
+            
+            <div class="version-info">
+                <p>© 2025 Quba FRITL | v2.0 | <span id="currentDate"></span></p>
+                <p class="tech-support">Texniki dəstək: <a href="tel:+994773356660">+994 77 335 66 60</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
